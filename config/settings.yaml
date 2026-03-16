@@ -1,0 +1,233 @@
+# Global Issue Scanner - Configuration
+# ======================================
+
+themes:
+  politics:
+    name_ko: "정치"
+    keywords:
+      - "election"
+      - "president"
+      - "congress"
+      - "parliament"
+      - "legislation"
+      - "vote"
+      - "political party"
+      - "campaign"
+      - "sanctions"
+      - "government"
+  diplomacy:
+    name_ko: "외교"
+    keywords:
+      - "diplomacy"
+      - "summit"
+      - "treaty"
+      - "ambassador"
+      - "bilateral"
+      - "multilateral"
+      - "UN"
+      - "NATO"
+      - "G7"
+      - "foreign minister"
+  finance:
+    name_ko: "금융"
+    keywords:
+      - "stock market"
+      - "interest rate"
+      - "inflation"
+      - "GDP"
+      - "federal reserve"
+      - "central bank"
+      - "bond"
+      - "currency"
+      - "recession"
+      - "trade deficit"
+  tech:
+    name_ko: "기술"
+    keywords:
+      - "artificial intelligence"
+      - "semiconductor"
+      - "cybersecurity"
+      - "blockchain"
+      - "quantum computing"
+      - "5G"
+      - "big tech"
+      - "startup"
+      - "chip"
+      - "data privacy"
+  security:
+    name_ko: "안보"
+    keywords:
+      - "military"
+      - "missile"
+      - "nuclear"
+      - "defense"
+      - "terrorism"
+      - "conflict"
+      - "war"
+      - "ceasefire"
+      - "arms"
+      - "intelligence"
+  energy:
+    name_ko: "에너지"
+    keywords:
+      - "oil"
+      - "natural gas"
+      - "renewable"
+      - "solar"
+      - "wind power"
+      - "OPEC"
+      - "carbon"
+      - "climate"
+      - "nuclear energy"
+      - "energy transition"
+
+rss_feeds:
+  - name: "Reuters World"
+    url: "https://feeds.reuters.com/reuters/worldNews"
+    language: "en"
+    category: "general"
+  - name: "Reuters Business"
+    url: "https://feeds.reuters.com/reuters/businessNews"
+    language: "en"
+    category: "finance"
+  - name: "AP Top News"
+    url: "https://rsshub.app/apnews/topics/apf-topnews"
+    language: "en"
+    category: "general"
+  - name: "BBC World"
+    url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+    language: "en"
+    category: "general"
+  - name: "BBC Business"
+    url: "https://feeds.bbci.co.uk/news/business/rss.xml"
+    language: "en"
+    category: "finance"
+  - name: "Yonhap English"
+    url: "https://en.yna.co.kr/RSS/news.xml"
+    language: "en"
+    category: "general"
+  - name: "Yonhap Korean"
+    url: "https://www.yna.co.kr/RSS/news.xml"
+    language: "ko"
+    category: "general"
+
+newsapi:
+  base_url: "https://newsapi.org/v2"
+  endpoints:
+    - "top-headlines"
+    - "everything"
+  default_language: "en"
+  page_size: 50
+  max_pages: 3
+  sort_by: "publishedAt"
+  request_timeout: 30
+
+twitter:
+  accounts:
+    - "Reuters"
+    - "AP"
+    - "BBCWorld"
+    - "BBCBreaking"
+    - "AFP"
+    - "nabortu"
+    - "yikilyonhap"
+  hashtags:
+    - "#BreakingNews"
+    - "#WorldNews"
+    - "#Geopolitics"
+    - "#GlobalEconomy"
+  max_tweets_per_query: 100
+  request_timeout: 30
+
+claude_api:
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 2048
+  temperature: 0.2
+  categorization:
+    system_prompt: |
+      You are a news categorization assistant. Analyze the given article and:
+      1. Assign one or more themes from: politics, diplomacy, finance, tech, security, energy
+      2. Extract key entities (people, organizations, countries)
+      3. Rate importance on a scale of 1-10
+      4. Provide a one-line Korean summary
+      Respond in JSON format.
+  verification:
+    system_prompt: |
+      You are a news verification assistant. Given an article and its claims:
+      1. Assess factual accuracy based on known information
+      2. Identify potential biases or unsupported claims
+      3. Cross-reference with provided context from other sources
+      4. Assign a credibility score from 1-10
+      5. Flag any red flags or concerns
+      Respond in JSON format.
+  request_timeout: 60
+
+credibility:
+  threshold: 7
+  trusted_sources:
+    - name: "Reuters"
+      boost: 2
+    - name: "Associated Press"
+      boost: 2
+    - name: "BBC"
+      boost: 2
+    - name: "Yonhap"
+      boost: 2
+    - name: "AFP"
+      boost: 1
+    - name: "Bloomberg"
+      boost: 1
+  min_sources_for_cross_check: 2
+  similarity_threshold: 0.75
+
+notion:
+  database_ids:
+    articles: ""
+    daily_briefing: ""
+    theme_tracker: ""
+  page_properties:
+    title: "Title"
+    theme: "Theme"
+    source: "Source"
+    credibility_score: "Credibility Score"
+    published_at: "Published At"
+    summary_ko: "Summary (KO)"
+    url: "URL"
+    status: "Status"
+  request_timeout: 30
+
+pipeline:
+  run_interval_minutes: 30
+  max_articles_per_run: 200
+  max_publish_per_run: 50
+  dedup_window_hours: 48
+  content_min_length: 100
+  retry_attempts: 3
+  retry_delay_seconds: 5
+
+rate_limiter:
+  newsapi:
+    tokens_per_second: 1.0
+    burst: 5
+  twitter:
+    tokens_per_second: 0.5
+    burst: 3
+  claude:
+    tokens_per_second: 2.0
+    burst: 10
+  notion:
+    tokens_per_second: 3.0
+    burst: 10
+  rss:
+    tokens_per_second: 2.0
+    burst: 10
+
+database:
+  path: "data/global_issues.db"
+  wal_mode: true
+  busy_timeout: 5000
+
+output:
+  path: "data/output"
+  daily_report: true
+  report_format: "markdown"

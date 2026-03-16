@@ -1,0 +1,33 @@
+# Global Issue Scanner - Python Dependencies
+
+# Configuration & Environment
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+
+# HTTP
+requests>=2.31.0
+
+# RSS Feed Parsing
+feedparser>=6.0.11
+
+# Full-text Article Extraction
+newspaper4k>=0.9.0
+
+# News API Client
+newsapi-python>=0.2.7
+
+# Twitter / X API
+tweepy>=4.14.0
+
+# Anthropic Claude SDK
+anthropic>=0.40.0
+
+# Notion API Client
+notion-client>=2.2.0
+
+# HTML Parsing
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+
+# DuckDuckGo Search (cross-verification)
+duckduckgo-search>=4.0.0
